@@ -1,0 +1,21 @@
+{
+  "periode_jusqu_a": "2019-10-31 22:59:21",
+  "v1": {
+    "sessions": 2356298,
+    "taux_conversion": 0.067,
+    "taux_abandon_panier": 0.4927,
+    "duree_moyenne_s": 228.7,
+    "chiffre_affaires": 57311758.94,
+    "debut": "2019-10-01 00:00:08",
+    "fin": "2019-10-31 22:59:21"
+  },
+  "v2": {
+    "sessions": 2390054,
+    "taux_conversion": 0.0662,
+    "taux_abandon_panier": 0.4956,
+    "duree_moyenne_s": 207.8,
+    "chiffre_affaires": 57313287.36,
+    "debut": "2019-10-01 00:00:08",
+    "fin": "2019-10-31 22:59:21"
+  }
+}

@@ -1,0 +1,9 @@
+# Fins de ligne LF sur toutes les machines, Windows compris : ces fichiers sont lus par des conteneurs Linux
+* text=auto eol=lf
+
+# Binaires : jamais convertis
+*.png binary
+*.gif binary
+*.pdf binary
+*.docx binary
+*.pptx binary

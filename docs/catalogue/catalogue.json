@@ -1,0 +1,1473 @@
+[
+  {
+    "table": "bronze.events",
+    "couche": "bronze",
+    "chemin": "s3a://lakehouse/bronze/events",
+    "description": "Clics bruts du site tels que reçus de Kafka (JSON), sans perte",
+    "responsable": "Hibatallah BAETOUTY",
+    "sources": [
+      "kafka:ecom.events"
+    ],
+    "lignes": 10616573,
+    "fichiers": 1083,
+    "taille_mo": 1241.1,
+    "partitions": [
+      "ingest_date"
+    ],
+    "derniere_maj": "2026-12-20 02:23:16",
+    "derniere_operation": "DELETE",
+    "version_delta": 363,
+    "colonnes": [
+      {
+        "nom": "kafka_key",
+        "type": "string",
+        "description": "Clé du message Kafka : session pour les clics, clé primaire pour le CDC",
+        "classification": ""
+      },
+      {
+        "nom": "payload",
+        "type": "string",
+        "description": "Message JSON d'origine (identifiant client masqué dans la quarantaine)",
+        "classification": "PII indirecte (user_id en clair)"
+      },
+      {
+        "nom": "topic",
+        "type": "string",
+        "description": "Topic d'origine",
+        "classification": ""
+      },
+      {
+        "nom": "partition",
+        "type": "int",
+        "description": "Partition Kafka",
+        "classification": ""
+      },
+      {
+        "nom": "offset",
+        "type": "bigint",
+        "description": "Position dans la partition (rejeu possible)",
+        "classification": ""
+      },
+      {
+        "nom": "kafka_ts",
+        "type": "timestamp",
+        "description": "Heure d'écriture dans Kafka",
+        "classification": ""
+      },
+      {
+        "nom": "ingestion_ts",
+        "type": "timestamp",
+        "description": "Heure d'arrivée dans le lakehouse",
+        "classification": ""
+      },
+      {
+        "nom": "source",
+        "type": "string",
+        "description": "Système d'origine",
+        "classification": ""
+      },
+      {
+        "nom": "ingest_date",
+        "type": "date",
+        "description": "Jour d'ingestion (partition)",
+        "classification": ""
+      }
+    ]
+  },
+  {
+    "table": "bronze.cdc",
+    "couche": "bronze",
+    "chemin": "s3a://lakehouse/bronze/cdc",
+    "description": "Événements CDC Debezium bruts (clients, commandes)",
+    "responsable": "Hibatallah BAETOUTY",
+    "sources": [
+      "kafka:shop.public.customers",
+      "kafka:shop.public.orders"
+    ],
+    "lignes": 3577823,
+    "fichiers": 2094,
+    "taille_mo": 451.7,
+    "partitions": [
+      "ingest_date"
+    ],
+    "derniere_maj": "2026-12-20 02:23:27",
+    "derniere_operation": "DELETE",
+    "version_delta": 365,
+    "colonnes": [
+      {
+        "nom": "kafka_key",
+        "type": "string",
+        "description": "Clé du message Kafka : session pour les clics, clé primaire pour le CDC",
+        "classification": "PII indirecte (identifiant client en clair)"
+      },
+      {
+        "nom": "payload",
+        "type": "string",
+        "description": "Message JSON d'origine (identifiant client masqué dans la quarantaine)",
+        "classification": "PII directe (nom, email, téléphone)"
+      },
+      {
+        "nom": "topic",
+        "type": "string",
+        "description": "Topic d'origine",
+        "classification": ""
+      },
+      {
+        "nom": "partition",
+        "type": "int",
+        "description": "Partition Kafka",
+        "classification": ""
+      },
+      {
+        "nom": "offset",
+        "type": "bigint",
+        "description": "Position dans la partition (rejeu possible)",
+        "classification": ""
+      },
+      {
+        "nom": "kafka_ts",
+        "type": "timestamp",
+        "description": "Heure d'écriture dans Kafka",
+        "classification": ""
+      },
+      {
+        "nom": "ingestion_ts",
+        "type": "timestamp",
+        "description": "Heure d'arrivée dans le lakehouse",
+        "classification": ""
+      },
+      {
+        "nom": "source",
+        "type": "string",
+        "description": "Système d'origine",
+        "classification": ""
+      },
+      {
+        "nom": "ingest_date",
+        "type": "date",
+        "description": "Jour d'ingestion (partition)",
+        "classification": ""
+      }
+    ]
+  },
+  {
+    "table": "silver.events",
+    "couche": "silver",
+    "chemin": "s3a://lakehouse/silver/events",
+    "description": "Événements typés, conformes, dédupliqués ; client pseudonymisé",
+    "responsable": "Hibatallah BAETOUTY",
+    "sources": [
+      "bronze/events"
+    ],
+    "lignes": 10593105,
+    "fichiers": 3128,
+    "taille_mo": 1271.2,
+    "partitions": [
+      "event_date"
+    ],
+    "derniere_maj": "2026-12-20 02:23:37",
+    "derniere_operation": "DELETE",
+    "version_delta": 362,
+    "colonnes": [
+      {
+        "nom": "event_id",
+        "type": "string",
+        "description": "Identifiant unique de l'événement (clé de déduplication)",
+        "classification": ""
+      },
+      {
+        "nom": "event_time",
+        "type": "timestamp",
+        "description": "Heure du clic sur le site (UTC)",
+        "classification": ""
+      },
+      {
+        "nom": "event_date",
+        "type": "date",
+        "description": "Jour du clic (partition)",
+        "classification": ""
+      },
+      {
+        "nom": "event_type",
+        "type": "string",
+        "description": "view, cart ou purchase",
+        "classification": ""
+      },
+      {
+        "nom": "product_id",
+        "type": "bigint",
+        "description": "Produit",
+        "classification": ""
+      },
+      {
+        "nom": "category_id",
+        "type": "bigint",
+        "description": "Catégorie du produit",
+        "classification": ""
+      },
+      {
+        "nom": "category_code",
+        "type": "string",
+        "description": "Arborescence de la catégorie",
+        "classification": ""
+      },
+      {
+        "nom": "category_l1",
+        "type": "string",
+        "description": "Premier niveau de la catégorie",
+        "classification": ""
+      },
+      {
+        "nom": "brand",
+        "type": "string",
+        "description": "Marque, en minuscules",
+        "classification": ""
+      },
+      {
+        "nom": "price",
+        "type": "double",
+        "description": "Prix en dollars",
+        "classification": ""
+      },
+      {
+        "nom": "user_key",
+        "type": "string",
+        "description": "Client pseudonymisé : SHA-256(sel secret + identifiant)",
+        "classification": "pseudonyme (SHA-256 salé)"
+      },
+      {
+        "nom": "user_session",
+        "type": "string",
+        "description": "Identifiant de session du navigateur (avec session_start : clé d'une session)",
+        "classification": ""
+      },
+      {
+        "nom": "kafka_ts",
+        "type": "timestamp",
+        "description": "Heure d'écriture dans Kafka",
+        "classification": ""
+      },
+      {
+        "nom": "ingestion_ts",
+        "type": "timestamp",
+        "description": "Heure d'arrivée dans le lakehouse",
+        "classification": ""
+      }
+    ]
+  },
+  {
+    "table": "silver.events_quarantine",
+    "couche": "silver",
+    "chemin": "s3a://lakehouse/silver/events_quarantine",
+    "description": "Événements rejetés par les contrôles qualité, avec motif",
+    "responsable": "Hibatallah BAETOUTY",
+    "sources": [
+      "bronze/events"
+    ],
+    "lignes": 5276,
+    "fichiers": 1076,
+    "taille_mo": 5.3,
+    "partitions": [],
+    "derniere_maj": "2026-12-12 19:38:47",
+    "derniere_operation": "WRITE",
+    "version_delta": 360,
+    "colonnes": [
+      {
+        "nom": "reject_reason",
+        "type": "string",
+        "description": "Motif de rejet par les règles de qualité",
+        "classification": ""
+      },
+      {
+        "nom": "event_id",
+        "type": "string",
+        "description": "Identifiant unique de l'événement (clé de déduplication)",
+        "classification": ""
+      },
+      {
+        "nom": "event_type",
+        "type": "string",
+        "description": "view, cart ou purchase",
+        "classification": ""
+      },
+      {
+        "nom": "price",
+        "type": "double",
+        "description": "Prix en dollars",
+        "classification": ""
+      },
+      {
+        "nom": "user_key",
+        "type": "string",
+        "description": "Client pseudonymisé : SHA-256(sel secret + identifiant)",
+        "classification": "pseudonyme"
+      },
+      {
+        "nom": "payload",
+        "type": "string",
+        "description": "Message JSON d'origine (identifiant client masqué dans la quarantaine)",
+        "classification": ""
+      },
+      {
+        "nom": "kafka_ts",
+        "type": "timestamp",
+        "description": "Heure d'écriture dans Kafka",
+        "classification": ""
+      },
+      {
+        "nom": "ingestion_ts",
+        "type": "timestamp",
+        "description": "Heure d'arrivée dans le lakehouse",
+        "classification": ""
+      }
+    ]
+  },
+  {
+    "table": "silver.customers",
+    "couche": "silver",
+    "chemin": "s3a://lakehouse/silver/customers",
+    "description": "Référentiel clients à jour (MERGE CDC), PII masquées",
+    "responsable": "Hibatallah BAETOUTY",
+    "sources": [
+      "bronze/cdc"
+    ],
+    "lignes": 3022289,
+    "fichiers": 8,
+    "taille_mo": 206.9,
+    "partitions": [],
+    "derniere_maj": "2026-12-20 02:22:58",
+    "derniere_operation": "MERGE",
+    "version_delta": 359,
+    "colonnes": [
+      {
+        "nom": "cdc_op",
+        "type": "string",
+        "description": "Opération Debezium : c, u, d ou r",
+        "classification": ""
+      },
+      {
+        "nom": "user_key",
+        "type": "string",
+        "description": "Client pseudonymisé : SHA-256(sel secret + identifiant)",
+        "classification": "pseudonyme"
+      },
+      {
+        "nom": "email_masked",
+        "type": "string",
+        "description": "Email masqué (a***@domaine)",
+        "classification": "PII masquée"
+      },
+      {
+        "nom": "phone_masked",
+        "type": "string",
+        "description": "Téléphone masqué (derniers chiffres seulement)",
+        "classification": "PII masquée"
+      },
+      {
+        "nom": "city",
+        "type": "string",
+        "description": "Ville du client",
+        "classification": "quasi-identifiant"
+      },
+      {
+        "nom": "marketing_consent",
+        "type": "boolean",
+        "description": "Accord du client pour être relancé",
+        "classification": ""
+      },
+      {
+        "nom": "created_at",
+        "type": "timestamp",
+        "description": "Création de l'enregistrement",
+        "classification": ""
+      },
+      {
+        "nom": "updated_at",
+        "type": "timestamp",
+        "description": "Dernière modification",
+        "classification": ""
+      },
+      {
+        "nom": "cdc_ts",
+        "type": "timestamp",
+        "description": "Heure de la modification dans PostgreSQL",
+        "classification": ""
+      }
+    ]
+  },
+  {
+    "table": "silver.orders",
+    "couche": "silver",
+    "chemin": "s3a://lakehouse/silver/orders",
+    "description": "Commandes à jour (MERGE CDC) : statut paid/shipped/delivered/cancelled",
+    "responsable": "Hibatallah BAETOUTY",
+    "sources": [
+      "bronze/cdc"
+    ],
+    "lignes": 186003,
+    "fichiers": 8,
+    "taille_mo": 22.8,
+    "partitions": [],
+    "derniere_maj": "2026-12-20 02:23:02",
+    "derniere_operation": "MERGE",
+    "version_delta": 361,
+    "colonnes": [
+      {
+        "nom": "cdc_op",
+        "type": "string",
+        "description": "Opération Debezium : c, u, d ou r",
+        "classification": ""
+      },
+      {
+        "nom": "order_id",
+        "type": "bigint",
+        "description": "Identifiant de commande",
+        "classification": ""
+      },
+      {
+        "nom": "user_key",
+        "type": "string",
+        "description": "Client pseudonymisé : SHA-256(sel secret + identifiant)",
+        "classification": "pseudonyme"
+      },
+      {
+        "nom": "user_session",
+        "type": "string",
+        "description": "Identifiant de session du navigateur (avec session_start : clé d'une session)",
+        "classification": ""
+      },
+      {
+        "nom": "product_id",
+        "type": "bigint",
+        "description": "Produit",
+        "classification": ""
+      },
+      {
+        "nom": "price",
+        "type": "double",
+        "description": "Prix en dollars",
+        "classification": ""
+      },
+      {
+        "nom": "status",
+        "type": "string",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "event_time",
+        "type": "timestamp",
+        "description": "Heure du clic sur le site (UTC)",
+        "classification": ""
+      },
+      {
+        "nom": "created_at",
+        "type": "timestamp",
+        "description": "Création de l'enregistrement",
+        "classification": ""
+      },
+      {
+        "nom": "updated_at",
+        "type": "timestamp",
+        "description": "Dernière modification",
+        "classification": ""
+      },
+      {
+        "nom": "cdc_ts",
+        "type": "timestamp",
+        "description": "Heure de la modification dans PostgreSQL",
+        "classification": ""
+      }
+    ]
+  },
+  {
+    "table": "gold.sessions",
+    "couche": "gold",
+    "chemin": "s3a://lakehouse/gold/sessions",
+    "description": "Une ligne par session terminée : activité, panier, conversion, abandon",
+    "responsable": "Hibatallah BAETOUTY",
+    "sources": [
+      "silver/events"
+    ],
+    "lignes": 2356691,
+    "fichiers": 31,
+    "taille_mo": 295.5,
+    "partitions": [
+      "session_date"
+    ],
+    "derniere_maj": "2026-12-20 04:08:01",
+    "derniere_operation": "OPTIMIZE",
+    "version_delta": 363,
+    "colonnes": [
+      {
+        "nom": "user_session",
+        "type": "string",
+        "description": "Identifiant de session du navigateur (avec session_start : clé d'une session)",
+        "classification": ""
+      },
+      {
+        "nom": "user_key",
+        "type": "string",
+        "description": "Client pseudonymisé : SHA-256(sel secret + identifiant)",
+        "classification": "pseudonyme"
+      },
+      {
+        "nom": "session_start",
+        "type": "timestamp",
+        "description": "Premier clic de la session",
+        "classification": ""
+      },
+      {
+        "nom": "session_end",
+        "type": "timestamp",
+        "description": "Dernier clic de la session + délai d'inactivité",
+        "classification": ""
+      },
+      {
+        "nom": "duration_s",
+        "type": "bigint",
+        "description": "Durée de la session en secondes",
+        "classification": ""
+      },
+      {
+        "nom": "n_events",
+        "type": "bigint",
+        "description": "Nombre de clics",
+        "classification": ""
+      },
+      {
+        "nom": "n_views",
+        "type": "bigint",
+        "description": "Produits consultés (clics)",
+        "classification": ""
+      },
+      {
+        "nom": "n_carts",
+        "type": "bigint",
+        "description": "Ajouts au panier",
+        "classification": ""
+      },
+      {
+        "nom": "n_purchases",
+        "type": "bigint",
+        "description": "Achats",
+        "classification": ""
+      },
+      {
+        "nom": "n_products",
+        "type": "bigint",
+        "description": "Produits distincts (estimation)",
+        "classification": ""
+      },
+      {
+        "nom": "n_categories",
+        "type": "bigint",
+        "description": "Catégories distinctes (estimation)",
+        "classification": ""
+      },
+      {
+        "nom": "n_brands",
+        "type": "bigint",
+        "description": "Marques distinctes (estimation)",
+        "classification": ""
+      },
+      {
+        "nom": "avg_view_price",
+        "type": "double",
+        "description": "Prix moyen consulté",
+        "classification": ""
+      },
+      {
+        "nom": "max_price",
+        "type": "double",
+        "description": "Prix le plus élevé consulté",
+        "classification": ""
+      },
+      {
+        "nom": "cart_value",
+        "type": "double",
+        "description": "Valeur du panier en dollars",
+        "classification": ""
+      },
+      {
+        "nom": "revenue",
+        "type": "double",
+        "description": "Chiffre d'affaires en dollars",
+        "classification": ""
+      },
+      {
+        "nom": "main_category",
+        "type": "string",
+        "description": "Première catégorie consultée dans la session",
+        "classification": ""
+      },
+      {
+        "nom": "session_date",
+        "type": "date",
+        "description": "Jour de la session (partition)",
+        "classification": ""
+      },
+      {
+        "nom": "start_hour",
+        "type": "int",
+        "description": "Heure de début (0 à 23)",
+        "classification": ""
+      },
+      {
+        "nom": "day_of_week",
+        "type": "int",
+        "description": "Jour de la semaine",
+        "classification": ""
+      },
+      {
+        "nom": "converted",
+        "type": "boolean",
+        "description": "Au moins un achat",
+        "classification": ""
+      },
+      {
+        "nom": "abandoned",
+        "type": "boolean",
+        "description": "Panier sans achat",
+        "classification": ""
+      },
+      {
+        "nom": "abandon_gap_min",
+        "type": "int",
+        "description": "Seuil d'inactivité qui clôt la session (minutes)",
+        "classification": ""
+      },
+      {
+        "nom": "logic_version",
+        "type": "string",
+        "description": "Version de la logique métier",
+        "classification": ""
+      }
+    ]
+  },
+  {
+    "table": "gold.ml_features",
+    "couche": "gold",
+    "chemin": "s3a://lakehouse/gold/ml_features",
+    "description": "Features ML par session + historique client",
+    "responsable": "Abdelali SAHIA",
+    "sources": [
+      "gold/sessions",
+      "silver/customers"
+    ],
+    "lignes": 2356691,
+    "fichiers": 31,
+    "taille_mo": 251.9,
+    "partitions": [
+      "session_date"
+    ],
+    "derniere_maj": "2026-12-20 04:08:28",
+    "derniere_operation": "OPTIMIZE",
+    "version_delta": 4,
+    "colonnes": [
+      {
+        "nom": "user_session",
+        "type": "string",
+        "description": "Identifiant de session du navigateur (avec session_start : clé d'une session)",
+        "classification": ""
+      },
+      {
+        "nom": "user_key",
+        "type": "string",
+        "description": "Client pseudonymisé : SHA-256(sel secret + identifiant)",
+        "classification": "pseudonyme"
+      },
+      {
+        "nom": "session_start",
+        "type": "timestamp",
+        "description": "Premier clic de la session",
+        "classification": ""
+      },
+      {
+        "nom": "session_date",
+        "type": "date",
+        "description": "Jour de la session (partition)",
+        "classification": ""
+      },
+      {
+        "nom": "marketing_consent",
+        "type": "boolean",
+        "description": "Accord du client pour être relancé",
+        "classification": ""
+      },
+      {
+        "nom": "n_views",
+        "type": "bigint",
+        "description": "Produits consultés (clics)",
+        "classification": ""
+      },
+      {
+        "nom": "n_carts",
+        "type": "bigint",
+        "description": "Ajouts au panier",
+        "classification": ""
+      },
+      {
+        "nom": "n_products",
+        "type": "bigint",
+        "description": "Produits distincts (estimation)",
+        "classification": ""
+      },
+      {
+        "nom": "n_categories",
+        "type": "bigint",
+        "description": "Catégories distinctes (estimation)",
+        "classification": ""
+      },
+      {
+        "nom": "n_brands",
+        "type": "bigint",
+        "description": "Marques distinctes (estimation)",
+        "classification": ""
+      },
+      {
+        "nom": "avg_view_price",
+        "type": "double",
+        "description": "Prix moyen consulté",
+        "classification": ""
+      },
+      {
+        "nom": "cart_value",
+        "type": "double",
+        "description": "Valeur du panier en dollars",
+        "classification": ""
+      },
+      {
+        "nom": "duration_s",
+        "type": "bigint",
+        "description": "Durée de la session en secondes",
+        "classification": ""
+      },
+      {
+        "nom": "start_hour",
+        "type": "int",
+        "description": "Heure de début (0 à 23)",
+        "classification": ""
+      },
+      {
+        "nom": "day_of_week",
+        "type": "int",
+        "description": "Jour de la semaine",
+        "classification": ""
+      },
+      {
+        "nom": "cart_ratio",
+        "type": "double",
+        "description": "Ajouts au panier / (vues + 1)",
+        "classification": ""
+      },
+      {
+        "nom": "views_per_product",
+        "type": "double",
+        "description": "Vues par produit distinct",
+        "classification": ""
+      },
+      {
+        "nom": "prev_sessions",
+        "type": "bigint",
+        "description": "Sessions précédentes du client",
+        "classification": ""
+      },
+      {
+        "nom": "prev_conversions",
+        "type": "bigint",
+        "description": "Sessions précédentes converties",
+        "classification": ""
+      },
+      {
+        "nom": "prev_conv_rate",
+        "type": "double",
+        "description": "Taux de conversion passé",
+        "classification": ""
+      },
+      {
+        "nom": "prev_carts",
+        "type": "bigint",
+        "description": "Ajouts au panier passés",
+        "classification": ""
+      },
+      {
+        "nom": "days_since_prev",
+        "type": "double",
+        "description": "Jours depuis la session précédente (-1 : première visite)",
+        "classification": ""
+      },
+      {
+        "nom": "tenure_days",
+        "type": "int",
+        "description": "Ancienneté du client en jours",
+        "classification": ""
+      },
+      {
+        "nom": "consent",
+        "type": "int",
+        "description": "Consentement marketing (0 ou 1)",
+        "classification": ""
+      },
+      {
+        "nom": "main_category",
+        "type": "string",
+        "description": "Première catégorie consultée dans la session",
+        "classification": ""
+      },
+      {
+        "nom": "city",
+        "type": "string",
+        "description": "Ville du client",
+        "classification": "quasi-identifiant"
+      },
+      {
+        "nom": "label",
+        "type": "double",
+        "description": "Cible : la session a abouti à un achat",
+        "classification": ""
+      }
+    ]
+  },
+  {
+    "table": "gold.session_scores",
+    "couche": "gold",
+    "chemin": "s3a://lakehouse/gold/session_scores",
+    "description": "Probabilité d'achat (modèle champion) et cibles de relance",
+    "responsable": "Abdelali SAHIA",
+    "sources": [
+      "gold/ml_features",
+      "mlflow:shoppulse_conversion@champion"
+    ],
+    "lignes": 2356691,
+    "fichiers": 31,
+    "taille_mo": 266.6,
+    "partitions": [
+      "session_date"
+    ],
+    "derniere_maj": "2026-12-20 04:08:45",
+    "derniere_operation": "OPTIMIZE",
+    "version_delta": 4,
+    "colonnes": [
+      {
+        "nom": "user_session",
+        "type": "string",
+        "description": "Identifiant de session du navigateur (avec session_start : clé d'une session)",
+        "classification": ""
+      },
+      {
+        "nom": "user_key",
+        "type": "string",
+        "description": "Client pseudonymisé : SHA-256(sel secret + identifiant)",
+        "classification": "pseudonyme"
+      },
+      {
+        "nom": "session_start",
+        "type": "timestamp",
+        "description": "Premier clic de la session",
+        "classification": ""
+      },
+      {
+        "nom": "session_date",
+        "type": "date",
+        "description": "Jour de la session (partition)",
+        "classification": ""
+      },
+      {
+        "nom": "p_achat",
+        "type": "double",
+        "description": "Probabilité d'achat prédite par le modèle champion",
+        "classification": ""
+      },
+      {
+        "nom": "label",
+        "type": "double",
+        "description": "Cible : la session a abouti à un achat",
+        "classification": ""
+      },
+      {
+        "nom": "abandoned",
+        "type": "boolean",
+        "description": "Panier sans achat",
+        "classification": ""
+      },
+      {
+        "nom": "cart_value",
+        "type": "double",
+        "description": "Valeur du panier en dollars",
+        "classification": ""
+      },
+      {
+        "nom": "marketing_consent",
+        "type": "boolean",
+        "description": "Accord du client pour être relancé",
+        "classification": ""
+      },
+      {
+        "nom": "cible_relance",
+        "type": "boolean",
+        "description": "Panier à relancer : fort potentiel, consentement, pas d'achat",
+        "classification": ""
+      },
+      {
+        "nom": "scored_at",
+        "type": "timestamp",
+        "description": "Heure de la notation",
+        "classification": ""
+      }
+    ]
+  },
+  {
+    "table": "gold.live_scores",
+    "couche": "gold",
+    "chemin": "s3a://lakehouse/gold/live_scores",
+    "description": "Scoring temps réel : une ligne par notation d'un panier en cours ou inactif",
+    "responsable": "Abdelali SAHIA",
+    "sources": [
+      "silver/events",
+      "gold/sessions",
+      "silver/customers",
+      "mlflow:shoppulse_conversion@champion"
+    ],
+    "lignes": 277117,
+    "fichiers": 2846,
+    "taille_mo": 51.1,
+    "partitions": [
+      "session_date"
+    ],
+    "derniere_maj": "2026-12-20 05:35:01",
+    "derniere_operation": "WRITE",
+    "version_delta": 533,
+    "colonnes": [
+      {
+        "nom": "user_session",
+        "type": "string",
+        "description": "Identifiant de session du navigateur (avec session_start : clé d'une session)",
+        "classification": ""
+      },
+      {
+        "nom": "session_start",
+        "type": "timestamp",
+        "description": "Premier clic de la session",
+        "classification": ""
+      },
+      {
+        "nom": "session_date",
+        "type": "date",
+        "description": "Jour de la session (partition)",
+        "classification": ""
+      },
+      {
+        "nom": "user_key",
+        "type": "string",
+        "description": "Client pseudonymisé : SHA-256(sel secret + identifiant)",
+        "classification": "pseudonyme"
+      },
+      {
+        "nom": "statut",
+        "type": "string",
+        "description": "en_cours, inactif ou achat",
+        "classification": ""
+      },
+      {
+        "nom": "event_time_ref",
+        "type": "timestamp",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "n_events",
+        "type": "bigint",
+        "description": "Nombre de clics",
+        "classification": ""
+      },
+      {
+        "nom": "n_views",
+        "type": "bigint",
+        "description": "Produits consultés (clics)",
+        "classification": ""
+      },
+      {
+        "nom": "n_carts",
+        "type": "bigint",
+        "description": "Ajouts au panier",
+        "classification": ""
+      },
+      {
+        "nom": "cart_value",
+        "type": "double",
+        "description": "Valeur du panier en dollars",
+        "classification": ""
+      },
+      {
+        "nom": "duration_s",
+        "type": "bigint",
+        "description": "Durée de la session en secondes",
+        "classification": ""
+      },
+      {
+        "nom": "main_category",
+        "type": "string",
+        "description": "Première catégorie consultée dans la session",
+        "classification": ""
+      },
+      {
+        "nom": "marketing_consent",
+        "type": "boolean",
+        "description": "Accord du client pour être relancé",
+        "classification": ""
+      },
+      {
+        "nom": "p_achat",
+        "type": "double",
+        "description": "Probabilité d'achat prédite par le modèle champion",
+        "classification": ""
+      },
+      {
+        "nom": "cible_relance",
+        "type": "boolean",
+        "description": "Panier à relancer : fort potentiel, consentement, pas d'achat",
+        "classification": ""
+      },
+      {
+        "nom": "model_version",
+        "type": "int",
+        "description": "Version du modèle dans le registre MLflow",
+        "classification": ""
+      },
+      {
+        "nom": "batch_id",
+        "type": "int",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "scored_at",
+        "type": "timestamp",
+        "description": "Heure de la notation",
+        "classification": ""
+      }
+    ]
+  },
+  {
+    "table": "gold.sessions_fin_de_flux",
+    "couche": "gold",
+    "chemin": "s3a://lakehouse/gold/sessions_fin_de_flux",
+    "description": "Clés des sessions ajoutées à Gold par la clôture de fin de flux",
+    "responsable": "Hibatallah BAETOUTY",
+    "sources": [
+      "silver/events"
+    ],
+    "lignes": 393,
+    "fichiers": 8,
+    "taille_mo": 0.0,
+    "partitions": [],
+    "derniere_maj": "2026-12-20 03:45:44",
+    "derniere_operation": "WRITE",
+    "version_delta": 1,
+    "colonnes": [
+      {
+        "nom": "user_session",
+        "type": "string",
+        "description": "Identifiant de session du navigateur (avec session_start : clé d'une session)",
+        "classification": ""
+      },
+      {
+        "nom": "session_start",
+        "type": "timestamp",
+        "description": "Premier clic de la session",
+        "classification": ""
+      },
+      {
+        "nom": "session_date",
+        "type": "date",
+        "description": "Jour de la session (partition)",
+        "classification": ""
+      },
+      {
+        "nom": "closed_at",
+        "type": "timestamp",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "motif",
+        "type": "string",
+        "description": "",
+        "classification": ""
+      }
+    ]
+  },
+  {
+    "table": "gold.cube_sales",
+    "couche": "gold",
+    "chemin": "s3a://lakehouse/gold/cube_sales",
+    "description": "Cube OLAP jour x catégorie x marque (Spark SQL GROUP BY CUBE)",
+    "responsable": "Abdelali SAHIA",
+    "sources": [
+      "silver/events"
+    ],
+    "lignes": 5875,
+    "fichiers": 16,
+    "taille_mo": 0.2,
+    "partitions": [],
+    "derniere_maj": "2026-12-20 04:06:43",
+    "derniere_operation": "WRITE",
+    "version_delta": 1,
+    "colonnes": [
+      {
+        "nom": "event_date",
+        "type": "date",
+        "description": "Jour du clic (partition)",
+        "classification": ""
+      },
+      {
+        "nom": "category",
+        "type": "string",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "brand",
+        "type": "string",
+        "description": "Marque, en minuscules",
+        "classification": ""
+      },
+      {
+        "nom": "grouping_level",
+        "type": "bigint",
+        "description": "Niveau d'agrégation du cube (GROUPING_ID)",
+        "classification": ""
+      },
+      {
+        "nom": "events",
+        "type": "bigint",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "views",
+        "type": "bigint",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "carts",
+        "type": "bigint",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "purchases",
+        "type": "bigint",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "revenue",
+        "type": "double",
+        "description": "Chiffre d'affaires en dollars",
+        "classification": ""
+      },
+      {
+        "nom": "sessions",
+        "type": "bigint",
+        "description": "",
+        "classification": ""
+      }
+    ]
+  },
+  {
+    "table": "gold.kpi_daily",
+    "couche": "gold",
+    "chemin": "s3a://lakehouse/gold/kpi_daily",
+    "description": "Indicateurs de décision quotidiens (conversion, abandon, CA)",
+    "responsable": "Abdelali SAHIA",
+    "sources": [
+      "gold/sessions"
+    ],
+    "lignes": 31,
+    "fichiers": 1,
+    "taille_mo": 0.0,
+    "partitions": [],
+    "derniere_maj": "2026-12-20 04:06:50",
+    "derniere_operation": "WRITE",
+    "version_delta": 1,
+    "colonnes": [
+      {
+        "nom": "day",
+        "type": "date",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "sessions",
+        "type": "bigint",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "sessions_converties",
+        "type": "bigint",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "taux_conversion",
+        "type": "decimal(6,4)",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "sessions_avec_panier",
+        "type": "bigint",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "sessions_abandonnees",
+        "type": "bigint",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "taux_abandon_panier",
+        "type": "double",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "valeur_paniers_abandonnes",
+        "type": "double",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "chiffre_affaires",
+        "type": "double",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "panier_moyen",
+        "type": "double",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "duree_moyenne_s",
+        "type": "double",
+        "description": "",
+        "classification": ""
+      }
+    ]
+  },
+  {
+    "table": "gold.kpi_hourly",
+    "couche": "gold",
+    "chemin": "s3a://lakehouse/gold/kpi_hourly",
+    "description": "Profil horaire de l'activité",
+    "responsable": "Abdelali SAHIA",
+    "sources": [
+      "silver/events"
+    ],
+    "lignes": 72,
+    "fichiers": 1,
+    "taille_mo": 0.0,
+    "partitions": [],
+    "derniere_maj": "2026-12-20 04:07:01",
+    "derniere_operation": "WRITE",
+    "version_delta": 1,
+    "colonnes": [
+      {
+        "nom": "hour",
+        "type": "int",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "event_type",
+        "type": "string",
+        "description": "view, cart ou purchase",
+        "classification": ""
+      },
+      {
+        "nom": "events",
+        "type": "bigint",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "revenue",
+        "type": "double",
+        "description": "Chiffre d'affaires en dollars",
+        "classification": ""
+      }
+    ]
+  },
+  {
+    "table": "gold.top_products",
+    "couche": "gold",
+    "chemin": "s3a://lakehouse/gold/top_products",
+    "description": "200 produits au plus fort chiffre d'affaires",
+    "responsable": "Abdelali SAHIA",
+    "sources": [
+      "silver/events"
+    ],
+    "lignes": 200,
+    "fichiers": 1,
+    "taille_mo": 0.0,
+    "partitions": [],
+    "derniere_maj": "2026-12-20 04:07:13",
+    "derniere_operation": "WRITE",
+    "version_delta": 1,
+    "colonnes": [
+      {
+        "nom": "product_id",
+        "type": "bigint",
+        "description": "Produit",
+        "classification": ""
+      },
+      {
+        "nom": "category_code",
+        "type": "string",
+        "description": "Arborescence de la catégorie",
+        "classification": ""
+      },
+      {
+        "nom": "brand",
+        "type": "string",
+        "description": "Marque, en minuscules",
+        "classification": ""
+      },
+      {
+        "nom": "ventes",
+        "type": "bigint",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "chiffre_affaires",
+        "type": "double",
+        "description": "",
+        "classification": ""
+      }
+    ]
+  },
+  {
+    "table": "quality.ge_results",
+    "couche": "quality",
+    "chemin": "s3a://lakehouse/quality/ge_results",
+    "description": "Résultats Great Expectations par micro-batch",
+    "responsable": "Hibatallah BAETOUTY",
+    "sources": [
+      "silver/events"
+    ],
+    "lignes": 361,
+    "fichiers": 361,
+    "taille_mo": 0.8,
+    "partitions": [],
+    "derniere_maj": "2026-12-12 19:38:49",
+    "derniere_operation": "WRITE",
+    "version_delta": 360,
+    "colonnes": [
+      {
+        "nom": "run_ts",
+        "type": "timestamp",
+        "description": "Heure du contrôle",
+        "classification": ""
+      },
+      {
+        "nom": "suite",
+        "type": "string",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "batch_id",
+        "type": "bigint",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "success",
+        "type": "boolean",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "evaluated",
+        "type": "int",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "successful",
+        "type": "int",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "failed",
+        "type": "string",
+        "description": "Attentes en échec",
+        "classification": ""
+      },
+      {
+        "nom": "row_count",
+        "type": "bigint",
+        "description": "Lignes contrôlées",
+        "classification": ""
+      }
+    ]
+  },
+  {
+    "table": "governance.erasure_log",
+    "couche": "governance",
+    "chemin": "s3a://lakehouse/governance/erasure_log",
+    "description": "Journal d'audit des effacements RGPD : pseudonyme et nombre de lignes",
+    "responsable": "Abdelali SAHIA",
+    "sources": [
+      "shop.erasure_requests"
+    ],
+    "lignes": 1,
+    "fichiers": 1,
+    "taille_mo": 0.0,
+    "partitions": [],
+    "derniere_maj": "2026-12-20 02:26:56",
+    "derniere_operation": "WRITE",
+    "version_delta": 0,
+    "colonnes": [
+      {
+        "nom": "request_id",
+        "type": "bigint",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "user_key",
+        "type": "string",
+        "description": "Client pseudonymisé : SHA-256(sel secret + identifiant)",
+        "classification": "pseudonyme"
+      },
+      {
+        "nom": "processed_at",
+        "type": "timestamp",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "details",
+        "type": "string",
+        "description": "",
+        "classification": ""
+      },
+      {
+        "nom": "rows_deleted",
+        "type": "bigint",
+        "description": "",
+        "classification": ""
+      }
+    ]
+  }
+]

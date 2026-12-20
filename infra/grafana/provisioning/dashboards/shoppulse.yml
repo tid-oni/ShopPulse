@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: shoppulse
+    folder: ShopPulse
+    type: file
+    allowUiUpdates: true
+    updateIntervalSeconds: 30   # relecture périodique : sous Windows, les montages ne signalent pas les changements
+    options:
+      path: /var/lib/grafana/dashboards

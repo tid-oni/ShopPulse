@@ -1,0 +1,46 @@
+{
+  "legende": "L lecture, E écriture, J journal Delta seulement, - aucun droit",
+  "droits": {
+    "svc-streaming": {
+      "bronze": "LE",
+      "silver": "LE",
+      "gold/sessions": "LE",
+      "gold/cube_sales": "-",
+      "governance": "-",
+      "artefacts MLflow": "-"
+    },
+    "svc-batch": {
+      "bronze": "LE",
+      "silver": "LE",
+      "gold/sessions": "LE",
+      "gold/cube_sales": "LE",
+      "governance": "LE",
+      "artefacts MLflow": "-"
+    },
+    "svc-mlflow": {
+      "bronze": "-",
+      "silver": "-",
+      "gold/sessions": "-",
+      "gold/cube_sales": "-",
+      "governance": "-",
+      "artefacts MLflow": "LE"
+    },
+    "svc-bi": {
+      "bronze": "-",
+      "silver": "-",
+      "gold/sessions": "L",
+      "gold/cube_sales": "L",
+      "governance": "-",
+      "artefacts MLflow": "-"
+    },
+    "svc-catalogue": {
+      "bronze": "J",
+      "silver": "J",
+      "gold/sessions": "J",
+      "gold/cube_sales": "J",
+      "governance": "J",
+      "artefacts MLflow": "-"
+    }
+  },
+  "conforme": true
+}

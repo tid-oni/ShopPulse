@@ -1,0 +1,38 @@
+# secrets : .env et toutes ses copies (« - Copie.env » de l'Explorateur, .env.bak, .env~...)
+*.env
+.env*
+!.env.example
+
+# données : téléchargées puis préparées sur place ; seuls les dossiers vides sont versionnés (curl et prep y écrivent)
+data/raw/*
+!data/raw/.gitkeep
+data/prepared/*
+!data/prepared/.gitkeep
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+airflow/logs/
+# Great Expectations : écrits à chaque exécution du DAG, avec de nouveaux identifiants (règles : quality/checks.py)
+quality/gx/uncommitted/
+quality/gx/checkpoints/
+quality/gx/expectations/
+quality/gx/validation_definitions/
+docker/runtime/wheels/*.tar.gz
+resultats/*.tmp
+
+docker/runtime/jars/*.jar
+
+# génération des livrables
+livrables/build/node_modules/
+
+# verrous de Word et PowerPoint, fichiers des systèmes et des éditeurs
+~$*
+.DS_Store
+desktop.ini
+Thumbs.db
+.vscode/
+.idea/
+venv/

@@ -1,0 +1,219 @@
+{
+  "genere_le": "2026-12-20 02:39 UTC",
+  "tables": {
+    "bronze.events": 10616573,
+    "bronze.cdc": 3577823,
+    "silver.events": 10593105,
+    "silver.events_quarantine": 5276,
+    "silver.customers": 3022289,
+    "silver.orders": 186003,
+    "gold.sessions": 2356298,
+    "gold.sessions_v2": 2390213,
+    "gold.ml_features": 2356298,
+    "gold.session_scores": 2356298,
+    "gold.cube_sales": 5875,
+    "gold.kpi_daily": 31,
+    "gold.live_scores": 5694,
+    "quality.ge_results": 361,
+    "governance.erasure_log": 1
+  },
+  "silver_events": {
+    "lignes": 10593105,
+    "event_id_distincts": 10593105,
+    "doublons": 0,
+    "debut": "2019-10-01 00:00:08",
+    "fin": "2019-10-31 23:59:59",
+    "achats": 185896,
+    "chiffre_affaires": 57319954.15
+  },
+  "quarantaine_par_motif": {
+    "event_type_inconnu": 1348,
+    "event_time_invalide": 1303,
+    "session_manquante": 1333,
+    "prix_hors_bornes": 1292
+  },
+  "bronze_events": {
+    "messages": 10616573,
+    "event_id_distincts": 10598370,
+    "doublons": 18203,
+    "event_id_perdus": 0,
+    "supprimes_rgpd": 16,
+    "recus": 10616589
+  },
+  "stockage_minio": {
+    "bronze": {
+      "objets": 3983,
+      "octets": 1707483380
+    },
+    "gold": {
+      "objets": 1330,
+      "octets": 1164700525
+    },
+    "governance": {
+      "objets": 4,
+      "octets": 6084
+    },
+    "quality": {
+      "objets": 1121,
+      "octets": 2776719
+    },
+    "silver": {
+      "objets": 5817,
+      "octets": 1554210600
+    }
+  },
+  "gold_sessions": {
+    "sessions": 2356298,
+    "taux_conversion": 0.067,
+    "taux_abandon_panier": 0.4927,
+    "valeur_paniers_abandonnes": 33467048.32,
+    "sessions_converties": 157846,
+    "sessions_avec_panier": 143707,
+    "sessions_abandonnees": 70802,
+    "chiffre_affaires": 57311758.94,
+    "panier_moyen": 363.09,
+    "duree_moyenne_s": 228.7,
+    "ecart_ca_silver_gold": 8195.21
+  },
+  "relances": {
+    "sessions_scorees": 2356298,
+    "paniers_abandonnes": 70802,
+    "paniers_abandonnes_consentants": 43542,
+    "relances_ciblees": 37743,
+    "valeur_paniers_relances": 18205148.21
+  },
+  "scoring_temps_reel": {
+    "notations": 9617,
+    "sessions_panier_notees": 5204,
+    "relances_envoyees": 1282,
+    "valeur_paniers_relances": 663383.88,
+    "relances_programmees": 352,
+    "relances_annulees_par_achat": 19,
+    "relances_abandon_confirme_gold": 1282,
+    "relances_session_convertie_gold": 0,
+    "version_modele": 2,
+    "relances_batch": 37743,
+    "relances_communes_batch": 1282
+  },
+  "qualite_streaming": {
+    "micro_batchs_valides": 361,
+    "micro_batchs_conformes": 361,
+    "lignes_validees": 10593121
+  },
+  "ml_metrics": {
+    "champion": "gbt",
+    "version": 2,
+    "split": "temporel<2019-10-24",
+    "models": {
+      "logistic_regression": {
+        "auc_roc": 0.9012484845004113,
+        "auc_pr": 0.47044442944076786,
+        "precision": 0.3091657025324592,
+        "recall": 0.7552996597749281,
+        "f1": 0.4387418477021542,
+        "accuracy": 0.8738715347469078,
+        "tp": 28860,
+        "fp": 64488,
+        "fn": 9350,
+        "tn": 482721
+      },
+      "gbt": {
+        "auc_roc": 0.9616118686157341,
+        "auc_pr": 0.7268916950539795,
+        "precision": 0.33641861279094637,
+        "recall": 0.9055744569484429,
+        "f1": 0.4905858333805932,
+        "accuracy": 0.8772503113154851,
+        "tp": 34602,
+        "fp": 68252,
+        "fn": 3608,
+        "tn": 478957
+      }
+    }
+  },
+  "quality_last_run": {
+    "success": true,
+    "evaluated": 8,
+    "successful": 8,
+    "failed": [],
+    "rows": 10616589
+  },
+  "rejeu_v2": {
+    "periode_jusqu_a": "2019-10-31 22:59:21",
+    "v1": {
+      "sessions": 2356299,
+      "taux_conversion": 0.067,
+      "taux_abandon_panier": 0.4927,
+      "duree_moyenne_s": 228.7,
+      "chiffre_affaires": 57312854.22,
+      "debut": "2019-10-01 00:00:08",
+      "fin": "2019-10-31 22:59:21"
+    },
+    "v2": {
+      "sessions": 2390055,
+      "taux_conversion": 0.0662,
+      "taux_abandon_panier": 0.4956,
+      "duree_moyenne_s": 207.8,
+      "chiffre_affaires": 57314382.64,
+      "debut": "2019-10-01 00:00:08",
+      "fin": "2019-10-31 22:59:21"
+    }
+  },
+  "rgpd_demo": {
+    "client_demo": 493690536,
+    "pseudonyme": "e9b94262bc6b37a9...",
+    "avant_effacement": {
+      "postgres.customers": 1,
+      "postgres.orders": 4,
+      "bronze.events": 16,
+      "bronze.cdc": 13,
+      "silver.events": 16,
+      "silver.events_quarantine": 0,
+      "silver.customers": 1,
+      "silver.orders": 4,
+      "gold.sessions": 1,
+      "gold.sessions_v2": 1,
+      "gold.ml_features": 1,
+      "gold.session_scores": 1,
+      "serving.paniers_live": 0
+    },
+    "total_avant": 59,
+    "apres_effacement": {
+      "postgres.customers": 0,
+      "postgres.orders": 0,
+      "bronze.events": 0,
+      "bronze.cdc": 0,
+      "silver.events": 0,
+      "silver.events_quarantine": 0,
+      "silver.customers": 0,
+      "silver.orders": 0,
+      "gold.sessions": 0,
+      "gold.sessions_v2": 0,
+      "gold.ml_features": 0,
+      "gold.session_scores": 0,
+      "serving.paniers_live": 0
+    },
+    "total_apres": 0,
+    "commande": "python -m governance.rgpd_erase --customer-id <id>  puis  python -m governance.rgpd_audit --customer-id <id>"
+  },
+  "dataset": {
+    "source": "REES46 eCommerce behavior data - multi category store - 2019-Oct",
+    "full_month": {
+      "events": 42448764,
+      "users": 3022290,
+      "products": 166794
+    },
+    "sample": {
+      "sample_mod": 4,
+      "events": 10605862,
+      "users": 755002,
+      "sessions": 2309411,
+      "views": 10189275,
+      "carts": 230580,
+      "purchases": 186007,
+      "start": "2019-10-01 00:00:08",
+      "end": "2019-10-31 23:59:59"
+    },
+    "duration_s": 385
+  }
+}

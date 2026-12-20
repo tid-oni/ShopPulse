@@ -1,0 +1,323 @@
+{
+  "genere_le": "2026-12-20 05:41 UTC",
+  "tables": {
+    "bronze.events": 10616573,
+    "bronze.cdc": 3577823,
+    "silver.events": 10593105,
+    "silver.events_quarantine": 5276,
+    "silver.customers": 3022289,
+    "silver.orders": 186003,
+    "gold.sessions": 2356691,
+    "gold.sessions_v2": 2390213,
+    "gold.ml_features": 2356691,
+    "gold.session_scores": 2356691,
+    "gold.cube_sales": 5875,
+    "gold.kpi_daily": 31,
+    "gold.live_scores": 277117,
+    "quality.ge_results": 361,
+    "governance.erasure_log": 1
+  },
+  "silver_events": {
+    "lignes": 10593105,
+    "event_id_distincts": 10593105,
+    "doublons": 0,
+    "debut": "2019-10-01 00:00:08",
+    "fin": "2019-10-31 23:59:59",
+    "achats": 185896,
+    "chiffre_affaires": 57319954.15
+  },
+  "quarantaine_par_motif": {
+    "event_type_inconnu": 1348,
+    "event_time_invalide": 1303,
+    "session_manquante": 1333,
+    "prix_hors_bornes": 1292
+  },
+  "bronze_events": {
+    "messages": 10616573,
+    "event_id_distincts": 10598370,
+    "doublons": 18203,
+    "event_id_perdus": 0,
+    "supprimes_rgpd": 16,
+    "recus": 10616589
+  },
+  "stockage_minio": {
+    "bronze": {
+      "objets": 3983,
+      "octets": 1707483380
+    },
+    "gold": {
+      "objets": 7220,
+      "octets": 2361101551
+    },
+    "governance": {
+      "objets": 4,
+      "octets": 6084
+    },
+    "quality": {
+      "objets": 1121,
+      "octets": 2776719
+    },
+    "silver": {
+      "objets": 5817,
+      "octets": 1554210600
+    }
+  },
+  "gold_sessions": {
+    "sessions": 2356691,
+    "taux_conversion": 0.067,
+    "taux_abandon_panier": 0.4927,
+    "valeur_paniers_abandonnes": 33473009.02,
+    "sessions_converties": 157862,
+    "sessions_avec_panier": 143720,
+    "sessions_abandonnees": 70809,
+    "chiffre_affaires": 57319954.15,
+    "panier_moyen": 363.1,
+    "duree_moyenne_s": 228.7,
+    "ecart_ca_silver_gold": 0.0
+  },
+  "relances": {
+    "sessions_scorees": 2356691,
+    "paniers_abandonnes": 70809,
+    "paniers_abandonnes_consentants": 43547,
+    "relances_ciblees": 25352,
+    "valeur_paniers_relances": 13421670.97
+  },
+  "scoring_temps_reel": {
+    "notations": 277117,
+    "sessions_panier_notees": 143720,
+    "relances_envoyees": 25357,
+    "valeur_paniers_relances": 13423485.74,
+    "relances_programmees": 7647,
+    "relances_annulees_par_achat": 632,
+    "relances_abandon_confirme_gold": 25357,
+    "relances_session_convertie_gold": 0,
+    "version_modele": 4,
+    "relances_batch": 25352,
+    "relances_communes_batch": 25342
+  },
+  "qualite_streaming": {
+    "micro_batchs_valides": 361,
+    "micro_batchs_conformes": 361,
+    "lignes_validees": 10593121
+  },
+  "ml_metrics": {
+    "champion": "gbt",
+    "version": 4,
+    "split": "temporel<2019-10-24",
+    "split_validation": "temporel<2019-10-19",
+    "selection": "AUC-PR de validation",
+    "precision_cible": 0.6,
+    "seuil_decision": 0.85,
+    "recherche_hyperparametres": [
+      {
+        "modele": "logistic_regression",
+        "params": {},
+        "val_auc_pr": 0.4842
+      },
+      {
+        "modele": "gbt",
+        "params": {
+          "maxDepth": 4,
+          "maxIter": 40
+        },
+        "val_auc_pr": 0.6881
+      },
+      {
+        "modele": "gbt",
+        "params": {
+          "maxDepth": 4,
+          "maxIter": 80
+        },
+        "val_auc_pr": 0.7025
+      },
+      {
+        "modele": "gbt",
+        "params": {
+          "maxDepth": 6,
+          "maxIter": 40
+        },
+        "val_auc_pr": 0.7213
+      },
+      {
+        "modele": "gbt",
+        "params": {
+          "maxDepth": 6,
+          "maxIter": 80
+        },
+        "val_auc_pr": 0.7243
+      },
+      {
+        "modele": "gbt",
+        "params": {
+          "maxDepth": 8,
+          "maxIter": 40
+        },
+        "val_auc_pr": 0.7172
+      },
+      {
+        "modele": "gbt",
+        "params": {
+          "maxDepth": 8,
+          "maxIter": 80
+        },
+        "val_auc_pr": 0.7146
+      }
+    ],
+    "gbt_retenu": {
+      "maxDepth": 6,
+      "maxIter": 80
+    },
+    "models": {
+      "logistic_regression": {
+        "auc_roc": 0.901268605586545,
+        "auc_pr": 0.47037307646913784,
+        "precision": 0.30914444801370594,
+        "recall": 0.7552712813268456,
+        "f1": 0.43871565767079984,
+        "accuracy": 0.8738946965920807,
+        "tp": 28871,
+        "fp": 64519,
+        "fn": 9355,
+        "tn": 483067,
+        "val_auc_pr": 0.48511684134069144,
+        "seuil_optimise": 0.93,
+        "seuil_optimise_metrics": {
+          "auc_roc": 0.9012706513993726,
+          "auc_pr": 0.4703826060619163,
+          "precision": 0.6152144841065734,
+          "recall": 0.31290221315335115,
+          "f1": 0.4148227786640772,
+          "accuracy": 0.9423944883341413,
+          "tp": 11961,
+          "fp": 7481,
+          "fn": 26265,
+          "tn": 540105
+        }
+      },
+      "gbt": {
+        "auc_roc": 0.9621219275908864,
+        "auc_pr": 0.7314826704945616,
+        "precision": 0.3381915381388588,
+        "recall": 0.9068958300633077,
+        "f1": 0.492663412277149,
+        "accuracy": 0.8781196015103822,
+        "tp": 34667,
+        "fp": 67840,
+        "fn": 3559,
+        "tn": 479746,
+        "val_auc_pr": 0.7296750618535895,
+        "seuil_optimise": 0.85,
+        "seuil_optimise_metrics": {
+          "auc_roc": 0.9621223550221117,
+          "auc_pr": 0.731485725273822,
+          "precision": 0.6264404233847309,
+          "recall": 0.6982681944226443,
+          "f1": 0.6604070019174862,
+          "accuracy": 0.9531402566010939,
+          "tp": 26692,
+          "fp": 15917,
+          "fn": 11534,
+          "tn": 531669
+        }
+      }
+    }
+  },
+  "quality_last_run": {
+    "success": true,
+    "evaluated": 8,
+    "successful": 8,
+    "failed": [],
+    "rows": 10616573
+  },
+  "rejeu_v2": {
+    "periode_jusqu_a": "2019-10-31 22:59:21",
+    "v1": {
+      "sessions": 2356298,
+      "taux_conversion": 0.067,
+      "taux_abandon_panier": 0.4927,
+      "duree_moyenne_s": 228.7,
+      "chiffre_affaires": 57311758.94,
+      "debut": "2019-10-01 00:00:08",
+      "fin": "2019-10-31 22:59:21"
+    },
+    "v2": {
+      "sessions": 2390054,
+      "taux_conversion": 0.0662,
+      "taux_abandon_panier": 0.4956,
+      "duree_moyenne_s": 207.8,
+      "chiffre_affaires": 57313287.36,
+      "debut": "2019-10-01 00:00:08",
+      "fin": "2019-10-31 22:59:21"
+    }
+  },
+  "rgpd_demo": {
+    "client_demo": 493690536,
+    "pseudonyme": "e9b94262bc6b37a9...",
+    "avant_effacement": {
+      "postgres.customers": 1,
+      "postgres.orders": 4,
+      "bronze.events": 16,
+      "bronze.cdc": 13,
+      "silver.events": 16,
+      "silver.events_quarantine": 0,
+      "silver.customers": 1,
+      "silver.orders": 4,
+      "gold.sessions": 1,
+      "gold.sessions_v2": 1,
+      "gold.ml_features": 1,
+      "gold.session_scores": 1,
+      "serving.paniers_live": 0
+    },
+    "total_avant": 59,
+    "apres_effacement": {
+      "postgres.customers": 0,
+      "postgres.orders": 0,
+      "bronze.events": 0,
+      "bronze.cdc": 0,
+      "silver.events": 0,
+      "silver.events_quarantine": 0,
+      "silver.customers": 0,
+      "silver.orders": 0,
+      "gold.sessions": 0,
+      "gold.sessions_v2": 0,
+      "gold.ml_features": 0,
+      "gold.session_scores": 0,
+      "serving.paniers_live": 0
+    },
+    "total_apres": 0,
+    "commande": "python -m governance.rgpd_erase --customer-id <id>  puis  python -m governance.rgpd_audit --customer-id <id>"
+  },
+  "fin_de_flux": {
+    "execute_le": "2026-12-20 03:42 UTC",
+    "flux_inactif_depuis_min": 10563.7,
+    "fin_derniere_session_gold_avant": "2019-10-31 23:29:50",
+    "dernier_evenement": "2019-10-31 23:59:59",
+    "sessions_gold_avant": 2356298,
+    "sessions_cloturees": 393,
+    "sessions_converties_cloturees": 16,
+    "sessions_abandonnees_cloturees": 7,
+    "chiffre_affaires_ajoute": 8195.21,
+    "ecart_ca_silver_gold_avant": 8195.21,
+    "ecart_ca_silver_gold_apres": 0.0
+  },
+  "dataset": {
+    "source": "REES46 eCommerce behavior data - multi category store - 2019-Oct",
+    "full_month": {
+      "events": 42448764,
+      "users": 3022290,
+      "products": 166794
+    },
+    "sample": {
+      "sample_mod": 4,
+      "events": 10605862,
+      "users": 755002,
+      "sessions": 2309411,
+      "views": 10189275,
+      "carts": 230580,
+      "purchases": 186007,
+      "start": "2019-10-01 00:00:08",
+      "end": "2019-10-31 23:59:59"
+    },
+    "duration_s": 385
+  }
+}

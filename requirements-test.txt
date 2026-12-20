@@ -1,0 +1,11 @@
+# Dépendances des tests unitaires (CI GitHub Actions) : Spark local, sans Kafka ni MinIO.
+# Versions figées sur celles de l'image shoppulse/runtime : une version récente de pyarrow refuse numpy 1.x.
+pyspark==3.5.3
+numpy==1.26.4
+pandas==2.1.4
+pyarrow==16.1.0
+confluent-kafka==2.16.2     # importés par le simulateur ; aucun serveur n'est contacté
+psycopg2-binary==2.9.10
+prometheus-client==0.21.1
+pyyaml==6.0.2               # lecture de docker-compose.yml
+pytest==8.3.4

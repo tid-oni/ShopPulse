@@ -1,0 +1,13 @@
+{
+  "execute_le": "2026-12-20 03:42 UTC",
+  "flux_inactif_depuis_min": 10563.7,
+  "fin_derniere_session_gold_avant": "2019-10-31 23:29:50",
+  "dernier_evenement": "2019-10-31 23:59:59",
+  "sessions_gold_avant": 2356298,
+  "sessions_cloturees": 393,
+  "sessions_converties_cloturees": 16,
+  "sessions_abandonnees_cloturees": 7,
+  "chiffre_affaires_ajoute": 8195.21,
+  "ecart_ca_silver_gold_avant": 8195.21,
+  "ecart_ca_silver_gold_apres": 0.0
+}

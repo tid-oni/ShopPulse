@@ -1,0 +1,9 @@
+{
+  "name": "shoppulse-livrables",
+  "private": true,
+  "description": "Génération du rapport (docx) et du support de soutenance (pptx) à partir de resultats/*.json",
+  "dependencies": {
+    "docx": "^9.16.2",
+    "pptxgenjs": "^3.12.0"
+  }
+}

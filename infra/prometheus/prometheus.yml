@@ -1,0 +1,16 @@
+# Supervision ShopPulse : Kafka (kafka-exporter) et requêtes Spark Structured Streaming (listener du pipeline)
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+scrape_configs:
+  - job_name: kafka                      # offsets, débit et partitions par topic
+    static_configs:
+      - targets: ["kafka-exporter:9308"]
+  - job_name: spark-streaming            # retard sur Kafka, débits, durée des micro-batchs (spark/metrics.py)
+    static_configs:
+      - targets: ["streaming:9108"]      # flux normal
+      - targets: ["sp-replay:9108"]      # rejeu Kappa (cible absente en temps normal)
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

@@ -1,0 +1,44 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListerLakehouse",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket",
+        "s3:GetBucketLocation"
+      ],
+      "Resource": [
+        "arn:aws:s3:::lakehouse"
+      ]
+    },
+    {
+      "Sid": "TablesDuFlux",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject",
+        "s3:AbortMultipartUpload",
+        "s3:ListMultipartUploadParts"
+      ],
+      "Resource": [
+        "arn:aws:s3:::lakehouse/bronze/*",
+        "arn:aws:s3:::lakehouse/silver/*",
+        "arn:aws:s3:::lakehouse/gold/sessions*",
+        "arn:aws:s3:::lakehouse/gold/live_scores*",
+        "arn:aws:s3:::lakehouse/quality/*"
+      ]
+    },
+    {
+      "Sid": "MarqueurDeDossierS3A",
+      "Effect": "Allow",
+      "Action": [
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::lakehouse/gold/"
+      ]
+    }
+  ]
+}

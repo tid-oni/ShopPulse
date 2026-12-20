@@ -1,0 +1,13 @@
+# Configuration des outils de qualité du code (pas de packaging : le code tourne dans l'image runtime)
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["data", "livrables/build/node_modules", "quality/gx/uncommitted"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]   # erreurs de syntaxe, noms indéfinis, imports inutiles
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"

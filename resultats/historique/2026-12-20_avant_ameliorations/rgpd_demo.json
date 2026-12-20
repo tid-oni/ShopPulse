@@ -1,0 +1,37 @@
+{
+  "client_demo": 493690536,
+  "pseudonyme": "e9b94262bc6b37a9...",
+  "avant_effacement": {
+    "postgres.customers": 1,
+    "postgres.orders": 4,
+    "bronze.events": 16,
+    "bronze.cdc": 13,
+    "silver.events": 16,
+    "silver.events_quarantine": 0,
+    "silver.customers": 1,
+    "silver.orders": 4,
+    "gold.sessions": 1,
+    "gold.sessions_v2": 1,
+    "gold.ml_features": 1,
+    "gold.session_scores": 1,
+    "serving.paniers_live": 0
+  },
+  "total_avant": 59,
+  "apres_effacement": {
+    "postgres.customers": 0,
+    "postgres.orders": 0,
+    "bronze.events": 0,
+    "bronze.cdc": 0,
+    "silver.events": 0,
+    "silver.events_quarantine": 0,
+    "silver.customers": 0,
+    "silver.orders": 0,
+    "gold.sessions": 0,
+    "gold.sessions_v2": 0,
+    "gold.ml_features": 0,
+    "gold.session_scores": 0,
+    "serving.paniers_live": 0
+  },
+  "total_apres": 0,
+  "commande": "python -m governance.rgpd_erase --customer-id <id>  puis  python -m governance.rgpd_audit --customer-id <id>"
+}
